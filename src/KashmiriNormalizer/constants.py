@@ -71,6 +71,22 @@ KASHMIRI_CHARACTER_MAPPING: Dict[str, List[str]] = {'آ': ['ﺁ', 'ﺂ'],
                                                           
                                                           }
 
+for _char, _variants in {
+    'ٲ': [], 'ٳ': [], 'ۆ': [], 'ێ': [],
+    'ژ': ['\uFB8A', '\uFB8B'],
+    'پ': ['\uFB57'],
+    'ۓ': ['\uFBB0', '\uFBB1'],
+    'أ': ['\uFE84'],
+    'ؤ': ['\uFE86'],
+    'ئ': ['\uFE89', '\uFE8A'],
+    'ث': ['\uFE99'],
+    'خ': ['\uFEA5'],
+    'ط': ['\uFEC1', '\uFEC2'],
+    'ظ': ['\uFEC6'],
+    'غ': ['\uFECE'],
+}.items():
+    KASHMIRI_CHARACTER_MAPPING.setdefault(_char, []).extend(_variants)
+
 PUNCTUATION_MAP: Dict[str, List[str]] = {
     '"': ['„', '“', '”', "''", '´´'],
     '-': ['–'],
